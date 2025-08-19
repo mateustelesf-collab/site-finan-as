@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinançaPro — Consultoria Financeira Inteligente</title>
+  <meta name="description" content="Consultoria Financeira moderna — planejamento, investimentos, gestão de dívidas e soluções personalizadas.">
+  <!-- Open Graph -->
+  <meta property="og:title" content="FinançaPro — Consultoria Financeira Inteligente" />
+  <meta property="og:description" content="Planejamento financeiro, investimentos e gestão de dívidas para pessoas e empresas." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f172a" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #06b6d4;
+      --primary-dark: #0891b2;
+      --primary-light: #67e8f9;
+      --dark: #0f172a;
+      --dark-light: #1e293b;
+      --gray: #9ca3af;
+      --light: #f8fafc;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --radius: 12px;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 50%, var(--primary-dark) 100%);
+      color: var(--light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 1.5rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .logo-text {
+      color: white;
+    }
+
+    .logo-text small {
+      color: var(--primary-light);
+      font-size: 0.85rem;
+    }
+
+    .nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav a:hover {
+      color: var(--primary-light);
+    }
+
+    .nav a:after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav a:hover:after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 4rem 0;
+      min-height: 80vh;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+
+    .hero-features {
+      margin: 2rem 0;
+    }
+
+    .hero-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-features i {
+      color: var(--primary);
+    }
+
+    .cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: var(--radius);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(6, 182, 212, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+    }
+
+    .form-hint {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-top: 0.25rem;
+    }
+
+    /* Results */
+    .results {
+      background: white;
+      padding: 1.25rem;
+      border-radius: 10px;
+      color: var(--dark);
+      margin-top: 1rem;
+    }
+
+    .results h4 {
+      margin-bottom: 0.5rem;
+      color: var(--primary-dark);
+    }
+
+    /* Services */
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--gray);
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .service-card {
+      padding: 2rem;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(6, 182, 212, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: var(--primary);
+      font-size: 1.75rem;
+    }
+
+    .service-card h3 {
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: var(--gray);
+      flex-grow: 1;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 5rem 0;
+      margin: 5rem 0;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      padding: 2rem;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .testimonial-text:before {
+      content: "";
+      font-size: 4rem;
+      color: var(--primary);
+      opacity: 0.2;
+      position: absolute;
+      top: -1.5rem;
+      left: -1rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .testimonial-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .testimonial-info h4 {
+      margin-bottom: 0.25rem;
+    }
+
+    .testimonial-info p {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin: 4rem 0;
+    }
+
+    .about-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: var(--transition);
+    }
+
+    .about-image:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin: 3rem 0;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(6, 182, 212, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 3rem 0 1.5rem;
+      margin-top: 5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand {
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      color: var(--gray);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-light);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--gray);
+    }
+
+    /* Utilities */
+    .text-center {
+      text-align: center;
+    }
+
+    .muted {
+      color: var(--gray);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav {
+        display: none;
+      }
+      
+      .hamburger {
+        display: block;
+      }
+      
+      .mobile-nav {
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        background: var(--dark);
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        position: absolute;
+        top: 100%;
+        right: 20px;
+        left: 20px;
+        box-shadow: var(--shadow);
+      }
+      
+      .mobile-nav.open {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      
+      .cta {
+        flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      width: 100%;
+      max-width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    /* Focus styles for accessibility */
+    :focus {
+      outline: 3px solid rgba(6, 182, 212, 0.4);
+      outline-offset: 2px;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <div class="container">
+      <div class="header-content">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="logo-text">
+            <strong>FinançaPro</strong><br>
+            <small>Consultoria Financeira</small>
+          </div>
+        </a>
+
+        <nav class="nav" aria-label="Menu principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#simulador">Simulador</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <button class="hamburger" aria-expanded="false" aria-controls="mobileNav" id="hamburger">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav hidden" aria-hidden="true">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </header>
+
+  <main role="main">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-content fade-in">
+          <div>
+            <h1 id="hero-title">Planejamento financeiro inteligente para pessoas e empresas</h1>
+            <p>Estratégias personalizadas de gestão de caixa, investimentos, redução de dívidas e aumento de patrimônio.</p>
+            
+            <ul class="hero-features">
+              <li><i class="fas fa-check-circle"></i> Consultoria independente e imparcial</li>
+              <li><i class="fas fa-check-circle"></i> Relatórios mensais detalhados</li>
+              <li><i class="fas fa-check-circle"></i> Atendimento presencial e remoto</li>
+            </ul>
+            
+            <div class="cta">
+              <button class="btn btn-primary" id="get-proposal">
+                <i class="fas fa-file-alt"></i> Receber proposta
+              </button>
+              <button class="btn btn-secondary" id="open-contact">
+                <i class="fas fa-comments"></i> Fale conosco
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card fade-in" style="animation-delay: 0.2s;" aria-labelledby="simulador-title">
+          <h3 id="simulador-title" class="text-center">Simulador de Empréstimo</h3>
+          
+          <div class="form-group">
+            <label for="loan-amount">Valor desejado (R$)</label>
+            <input id="loan-amount" type="text" inputmode="numeric" aria-describedby="loanAmountDesc" value="50.000" />
+            <div id="loanAmountDesc" class="form-hint">Use números, separador decimal "." ou ","</div>
+          </div>
+
+          <div class="form-group">
+            <label for="loan-rate">Taxa de juros anual (%)</label>
+            <input id="loan-rate" type="text" inputmode="decimal" aria-describedby="loanRateDesc" value="12" />
+            <div id="loanRateDesc" class="form-hint">Ex.: 12 para 12% ao ano</div>
+          </div>
+
+          <div class="form-group">
+            <label for="loan-years">Prazo (anos)</label>
+            <input id="loan-years" type="number" min="1" step="1" value="5" />
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+            <button class="btn btn-primary" id="calc-loan" style="flex: 1;">
+              <i class="fas fa-calculator"></i> Calcular
+            </button>
+            <button class="btn btn-secondary" id="reset-loan" type="button">
+              <i class="fas fa-redo"></i>
+            </button>
+          </div>
+
+          <div id="loan-result" class="results" aria-live="polite" style="margin-top: 1.5rem;">
+            <h4>Resultado da Simulação</h4>
+            <div id="loan-monthly" style="font-size: 1.5rem; font-weight: bold; margin: 0.5rem 0;">--</div>
+            <div id="loan-summary" class="muted">Preencha os campos e clique em calcular.</div>
+          </div>
+
+          <div id="amortization" style="margin-top: 1.5rem;"></div>
+          <svg id="amort-chart" width="100%" height="140" role="img" aria-label="Gráfico de amortização" style="margin-top: 1rem;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="container" aria-labelledby="services-title">
+      <h2 id="services-title" class="section-title">Nossos serviços</h2>
+      <p class="section-subtitle">Oferecemos soluções financeiras completas para ajudar você a alcançar seus objetivos</p>
+      
+      <div class="services-grid">
+        <article class="card service-card fade-in" aria-labelledby="s1">
+          <div class="service-icon">
+            <i class="fas fa-chart-pie"></i>
+          </div>
+          <h3 id="s1">Planejamento Financeiro</h3>
+          <p>Desenvolvemos planos financeiros personalizados para ajudar você a alcançar suas metas de curto, médio e longo prazo.</p>
+        </article>
+        
+        <article class="card service-card fade-in" style="animation-delay: 0.1s;" aria-labelledby="s2">
+          <div class="service-icon">
+            <i class="fas fa-credit-card"></i>
+          </div>
+          <h3 id="s2">Gestão de Dívidas</h3>
+          <p>Estratégias eficientes para renegociação, priorização e eliminação de dívidas, melhorando sua saúde financeira.</p>
+        </article>
+        
+        <article class="card service-card fade-in" style="animation-delay: 0.2s;" aria-labelledby="s3">
+          <div class="service-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3 id="s3">Investimentos</h3>
+          <p>Análise de perfil e recomendações de investimentos alinhados com seus objetivos e tolerância ao risco.</p>
+        </article>
+        
+        <article class="card service-card fade-in" style="animation-delay: 0.3s;" aria-labelledby="s4">
+          <div class="service-icon">
+            <i class="fas fa-building"></i>
+          </div>
+          <h3 id="s4">Consultoria Corporativa</h3>
+          <p>Soluções financeiras para pequenas e médias empresas, incluindo fluxo de caixa e planejamento tributário.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="container" aria-labelledby="about-title" style="padding: 5rem 0;">
+      <div class="about-grid">
+        <div class="about-content fade-in">
+          <h2 id="about-title" class="section-title">Por que escolher a FinançaPro?</h2>
+          <p>Somos uma consultoria financeira independente, focada em oferecer soluções personalizadas e transparentes para nossos clientes. Nossa equipe é composta por especialistas com mais de 10 anos de experiência no mercado financeiro.</p>
+          
+          <div style="margin-top: 2rem;">
+            <div style="display: flex; gap: 2rem; margin-bottom: 1.5rem;">
+              <div>
+                <h3 style="color: var(--primary); font-size: 2rem;">500+</h3>
+                <p class="muted">Clientes satisfeitos</p>
+              </div>
+              <div>
+                <h3 style="color: var(--primary); font-size: 2rem;">R$ 80M+</h3>
+                <p class="muted">Em investimentos administrados</p>
+              </div>
+            </div>
+            
+            <ul class="hero-features">
+              <li><i class="fas fa-check-circle"></i> Transparência total em todas as operações</li>
+              <li><i class="fas fa-check-circle"></i> Honorários claros sem comissões ocultas</li>
+              <li><i class="fas fa-check-circle"></i> Atendimento personalizado e humanizado</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="about-image fade-in" style="animation-delay: 0.2s;">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1011&q=80" alt="Equipe da FinançaPro analisando gráficos financeiros">
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="depoimentos" class="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <h2 id="testimonials-title" class="section-title">O que nossos clientes dizem</h2>
+        <p class="section-subtitle">Confira depoimentos de pessoas e empresas que transformaram suas finanças conosco</p>
+        
+        <div class="testimonials-grid">
+          <div class="card testimonial-card fade-in">
+            <div class="testimonial-text">
+              "A FinançaPro revolucionou minha relação com o dinheiro. Em um ano, consegui sair das dívidas e começar a investir com segurança."
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80" alt="Carlos Silva" class="testimonial-avatar">
+              <div class="testimonial-info">
+                <h4>Carlos Silva</h4>
+                <p class="muted">Empresário</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card testimonial-card fade-in" style="animation-delay: 0.1s;">
+            <div class="testimonial-text">
+              "A consultoria corporativa foi essencial para organizar as finanças da minha empresa. Agora temos clareza e controle sobre nosso fluxo de caixa."
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=388&q=80" alt="Mariana Costa" class="testimonial-avatar">
+              <div class="testimonial-info">
+                <h4>Mariana Costa</h4>
+                <p class="muted">Diretora Financeira</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card testimonial-card fade-in" style="animation-delay: 0.2s;">
+            <div class="testimonial-text">
+              "Os investimentos recomendados superaram minhas expectativas. Finalmente encontrei uma consultoria transparente e confiável."
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80" alt="Roberto Almeida" class="testimonial-avatar">
+              <div class="testimonial-info">
+                <h4>Roberto Almeida</h4>
+                <p class="muted">Aposentado</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="container" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section-title">Entre em contato</h2>
+      <p class="section-subtitle">Estamos prontos para ajudar você a transformar sua vida financeira</p>
+      
+      <div class="contact-grid">
+        <div class="card fade-in">
+          <h3>Fale com um especialista</h3>
+          <form id="contact-form" novalidate aria-labelledby="contact-title">
+            <div class="form-group">
+              <label for="name">Nome completo <span class="muted">(obrigatório)</span></label>
+              <input id="name" name="name" required aria-required="true" />
+              <div id="error-name" class="error-text" aria-live="assertive"></div>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">E-mail <span class="muted">(obrigatório)</span></label>
+              <input id="email" name="email" type="email" required aria-required="true" />
+              <div id="error-email" class="error-text" aria-live="assertive"></div>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Telefone</label>
+              <input id="phone" name="phone" inputmode="tel" placeholder="(00) 00000-0000" aria-describedby="phoneHint" />
+              <div id="error-phone" class="error-text" aria-live="assertive"></div>
+              <div id="phoneHint" class="form-hint">Opcional — use somente números</div>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Mensagem</label>
+              <textarea id="message" name="message" rows="4" placeholder="Como podemos ajudar?"></textarea>
+            </div>
+            
+            <!-- Honeypot anti-spam -->
+            <div class="hidden" aria-hidden="true">
+              <label>Se você é humano, deixe em branco: <input id="hp" name="hp" autocomplete="off" /></label>
+            </div>
+            
+            <div style="display: flex; gap: 0.75rem; align-items: center; margin-top: 1.5rem;">
+              <button class="btn btn-primary" type="submit">
+                <i class="fas fa-paper-plane"></i> Enviar mensagem
+              </button>
+              <button class="btn btn-secondary" id="clear-form" type="button">
+                <i class="fas fa-times"></i> Limpar
+              </button>
+            </div>
+            <div id="contact-feedback" class="form-hint" aria-live="polite" style="margin-top: 1rem;"></div>
+          </form>
+        </div>
+        
+        <div class="fade-in" style="animation-delay: 0.2s;">
+          <div class="card">
+            <h3>Nossos contatos</h3>
+            <div class="contact-info">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-phone"></i>
+                </div>
+                <div>
+                  <h4>Telefone</h4>
+                  <p><a href="tel:+5581999999999">(81) 99999-9999</a></p>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                  <h4>E-mail</h4>
+                  <p><a href="mailto:contato@financapro.com.br">contato@financapro.com.br</a></p>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <h4>Endereço</h4>
+                  <p>Av. Boa Viagem, 123<br>Recife - PE, 51020-000</p>
+                </div>
+              </div>
+              
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                  <h4>Horário de atendimento</h4>
+                  <p>Segunda a sexta: 8h às 18h<br>Sábado: 9h às 13h</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card" style="margin-top: 1.5rem;">
+            <h3>Redes sociais</h3>
+            <div class="social-links">
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <a href="#" class="logo">
+              <div class="
+              <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinançaPro — Consultoria Financeira Inteligente</title>
+  <meta name="description" content="Consultoria Financeira moderna — planejamento, investimentos, gestão de dívidas e soluções personalizadas.">
+  <!-- Open Graph -->
+  <meta property="og:title" content="FinançaPro — Consultoria Financeira Inteligente" />
+  <meta property="og:description" content="Planejamento financeiro, investimentos e gestão de dívidas para pessoas e empresas." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f172a" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ... (todos os estilos anteriores permanecem) ... */
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <!-- ... (cabeçalho permanece igual) ... -->
+  </header>
+
+  <main role="main">
+    <!-- ... (todo o conteúdo principal permanece igual) ... -->
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <a href="#" class="logo">
+              <div class="logo-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="logo-text">
+                <strong>FinançaPro</strong><br>
+                <small>Consultoria Financeira</small>
+              </div>
+            </a>
+          </div>
+          <p>Oferecemos soluções financeiras inteligentes e personalizadas para ajudar você a alcançar seus objetivos e construir um futuro financeiro sólido.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4>Serviços</h4>
+          <div class="footer-links">
+            <a href="#servicos">Planejamento Financeiro</a>
+            <a href="#servicos">Gestão de Dívidas</a>
+            <a href="#servicos">Investimentos</a>
+            <a href="#servicos">Consultoria Corporativa</a>
+            <a href="#simulador">Simulador de Empréstimo</a>
+          </div>
+        </div>
+        
+        <div>
+          <h4>Links Úteis</h4>
+          <div class="footer-links">
+            <a href="#sobre">Sobre Nós</a>
+            <a href="#depoimentos">Depoimentos</a>
+            <a href="#contato">Contato</a>
+            <a href="#">Política de Privacidade</a>
+            <a href="#">Termos de Uso</a>
+          </div>
+        </div>
+        
+        <div>
+          <h4>Newsletter</h4>
+          <p>Inscreva-se para receber dicas financeiras e atualizações.</p>
+          <form id="newsletter-form" style="margin-top: 1rem;">
+            <div class="form-group">
+              <input type="email" placeholder="Seu e-mail" required aria-label="Insira seu e-mail para newsletter">
+            </div>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">
+              <i class="fas fa-paper-plane"></i> Inscrever
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2023 FinançaPro Consultoria Financeira. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Menu mobile
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    
+    if (hamburger && mobileNav) {
+      hamburger.addEventListener('click', () => {
+        const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+        hamburger.setAttribute('aria-expanded', !isExpanded);
+        mobileNav.classList.toggle('hidden');
+        mobileNav.setAttribute('aria-hidden', isExpanded);
+      });
+    }
+    
+    // Fechar menu ao clicar em um link
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileNav.setAttribute('aria-hidden', 'true');
+      });
+    });
+    
+    // Simulador de empréstimo
+    const loanAmount = document.getElementById('loan-amount');
+    const loanRate = document.getElementById('loan-rate');
+    const loanYears = document.getElementById('loan-years');
+    const calcLoan = document.getElementById('calc-loan');
+    const resetLoan = document.getElementById('reset-loan');
+    const loanResult = document.getElementById('loan-result');
+    const loanMonthly = document.getElementById('loan-monthly');
+    const loanSummary = document.getElementById('loan-summary');
+    const amortization = document.getElementById('amortization');
+    const amortChart = document.getElementById('amort-chart');
+    
+    // Formatação de valores monetários
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+    }
+    
+    // Formatação de porcentagem
+    function formatPercent(value) {
+      return new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 2 }).format(value);
+    }
+    
+    // Cálculo da prestação (Sistema Price)
+    function calculateLoan(principal, annualRate, years) {
+      const monthlyRate = annualRate / 100 / 12;
+      const numberOfPayments = years * 12;
+      const monthlyPayment = principal * (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+      
+      return {
+        monthlyPayment: monthlyPayment,
+        totalPayment: monthlyPayment * numberOfPayments,
+        totalInterest: (monthlyPayment * numberOfPayments) - principal,
+        amortizationTable: generateAmortizationTable(principal, monthlyRate, numberOfPayments, monthlyPayment)
+      };
+    }
+    
+    // Gerar tabela de amortização
+    function generateAmortizationTable(principal, monthlyRate, numberOfPayments, monthlyPayment) {
+      let balance = principal;
+      let table = [];
+      
+      for (let i = 1; i <= numberOfPayments; i++) {
+        let interest = balance * monthlyRate;
+        let principalPayment = monthlyPayment - interest;
+        balance -= principalPayment;
+        
+        table.push({
+          month: i,
+          payment: monthlyPayment,
+          principal: principalPayment,
+          interest: interest,
+          balance: balance > 0 ? balance : 0
+        });
+      }
+      
+      return table;
+    }
+    
+    // Atualizar gráfico de amortização
+    function updateAmortizationChart(amortizationTable) {
+      // Implementação simplificada - em produção, usar uma biblioteca como Chart.js
+      amortChart.innerHTML = `
+        <text x="50%" y="20" text-anchor="middle" fill="white" font-weight="bold">Evolução do Saldo Devedor</text>
+        <rect x="10%" y="40" width="80%" height="80" fill="rgba(6, 182, 212, 0.2)" rx="5" />
+        <text x="50%" y="100" text-anchor="middle" fill="white">Gráfico de amortização interativo</text>
+      `;
+    }
+    
+    // Calcular empréstimo
+    if (calcLoan) {
+      calcLoan.addEventListener('click', () => {
+        // Converter valores para números
+        const principal = parseFloat(loanAmount.value.replace(/\./g, '').replace(',', '.'));
+        const annualRate = parseFloat(loanRate.value.replace(',', '.'));
+        const years = parseInt(loanYears.value);
+        
+        // Validação básica
+        if (isNaN(principal) || isNaN(annualRate) || isNaN(years) || principal <= 0 || annualRate <= 0 || years <= 0) {
+          loanMonthly.textContent = 'Erro';
+          loanSummary.textContent = 'Por favor, preencha todos os campos com valores válidos.';
+          return;
+        }
+        
+        // Calcular
+        const result = calculateLoan(principal, annualRate, years);
+        
+        // Exibir resultados
+        loanMonthly.textContent = formatCurrency(result.monthlyPayment);
+        loanSummary.innerHTML = `
+          Total a pagar: <strong>${formatCurrency(result.totalPayment)}</strong><br>
+          Total de juros: <strong>${formatCurrency(result.totalInterest)}</strong>
+        `;
+        
+        // Exibir tabela de amortização (primeiros 12 meses)
+        let amortHtml = '<h4 style="margin-top: 1.5rem;">Tabela de Amortização (primeiros 12 meses)</h4><div style="overflow-x: auto;"><table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem;"><tr><th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1)">Mês</th><th style="text-align: right; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1)">Prestação</th><th style="text-align: right; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1)">Juros</th><th style="text-align: right; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1)">Amortização</th><th style="text-align: right; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1)">Saldo</th></tr>';
+        
+        for (let i = 0; i < Math.min(12, result.amortizationTable.length); i++) {
+          const row = result.amortizationTable[i];
+          amortHtml += `<tr><td style="padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05)">${row.month}</td><td style="text-align: right; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05)">${formatCurrency(row.payment)}</td><td style="text-align: right; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05)">${formatCurrency(row.interest)}</td><td style="text-align: right; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05)">${formatCurrency(row.principal)}</td><td style="text-align: right; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05)">${formatCurrency(row.balance)}</td></tr>`;
+        }
+        
+        amortHtml += '</table></div>';
+        amortization.innerHTML = amortHtml;
+        
+        // Atualizar gráfico
+        updateAmortizationChart(result.amortizationTable);
+      });
+    }
+    
+    // Resetar simulador
+    if (resetLoan) {
+      resetLoan.addEventListener('click', () => {
+        loanAmount.value = '50000';
+        loanRate.value = '12';
+        loanYears.value = '5';
+        loanMonthly.textContent = '--';
+        loanSummary.textContent = 'Preencha os campos e clique em calcular.';
+        amortization.innerHTML = '';
+        amortChart.innerHTML = '';
+      });
+    }
+    
+    // Formulário de contato
+    const contactForm = document.getElementById('contact-form');
+    const clearForm = document.getElementById('clear-form');
+    const contactFeedback = document.getElementById('contact-feedback');
+    
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Validar campos obrigatórios
+        const name = document.getElementById('name');
+        const email = document.getElementById('email');
+        const hp = document.getElementById('hp'); // Honeypot
+        let isValid = true;
+        
+        // Limpar mensagens de erro
+        document.getElementById('error-name').textContent = '';
+        document.getElementById('error-email').textContent = '';
+        
+        // Verificar honeypot (proteção contra spam)
+        if (hp.value !== '') {
+          contactFeedback.textContent = '';
+          return; // É spam, não processa o formulário
+        }
+        
+        // Validar nome
+        if (!name.value.trim()) {
+          document.getElementById('error-name').textContent = 'Por favor, informe seu nome.';
+          isValid = false;
+        }
+        
+        // Validar email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email.value.trim() || !emailRegex.test(email.value)) {
+          document.getElementById('error-email').textContent = 'Por favor, informe um e-mail válido.';
+          isValid = false;
+        }
+        
+        if (isValid) {
+          // Simular envio do formulário
+          contactFeedback.textContent = 'Mensagem enviada com sucesso! Entraremos em contato em breve.';
+          contactFeedback.style.color = 'var(--success)';
+          contactForm.reset();
+          
+          // Limpar feedback após 5 segundos
+          setTimeout(() => {
+            contactFeedback.textContent = '';
+          }, 5000);
+        } else {
+          contactFeedback.textContent = 'Por favor, corrija os erros acima.';
+          contactFeedback.style.color = 'var(--danger)';
+        }
+      });
+    }
+    
+    // Limpar formulário de contato
+    if (clearForm) {
+      clearForm.addEventListener('click', () => {
+        contactForm.reset();
+        document.getElementById('error-name').textContent = '';
+        document.getElementById('error-email').textContent = '';
+        document.getElementById('error-phone').textContent = '';
+        contactFeedback.textContent = '';
+      });
+    }
+    
+    // Newsletter
+    const newsletterForm = document.getElementById('newsletter-form');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailInput = newsletterForm.querySelector('input[type="email"]');
+        
+        if (emailInput.value && emailInput.value.includes('@')) {
+          alert('Obrigado por se inscrever em nossa newsletter!');
+          newsletterForm.reset();
+        } else {
+          alert('Por favor, informe um e-mail válido.');
+        }
+      });
+    }
+    
+    // Botões de CTA
+    document.getElementById('get-proposal')?.addEventListener('click', () => {
+      document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('name')?.focus();
+    });
+    
+    document.getElementById('open-contact')?.addEventListener('click', () => {
+      document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
+    });
+    
+    // Animações de entrada
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+      
+      // Observar elementos com a classe fade-in
+      document.querySelectorAll('.fade-in').forEach(element => {
+        observer.observe(element);
+      });
+    });
+  </script>
+</body>
+</html>
